@@ -1,2 +1,38 @@
-# All-About-Filters
-### A playground of python codes to expirements various implementation of Filters used to Localize a robot in a given space. :)
+<p align="center"><img src="assets/banner.svg" width="100%" alt="All About Filters: A small playground of filters for robot localisation"></p>
+
+A place to try localisation filters side by side in plain Python, with a simulated robot so you can see the effect of each choice.
+
+### What is here
+
+[`EKF.py`](EKF.py) simulates a robot driving a gentle curve for 50 seconds at 10 Hz. Its odometry (speed and yaw rate) is noisy, and so are its position fixes. An Extended Kalman Filter fuses the two and plots three tracks as it goes: the true path, dead reckoning from odometry alone, and the EKF estimate, plus the covariance ellipse around the estimate.
+
+```mermaid
+flowchart LR
+    U["Odometry<br/>v, yaw rate"] --> P["Predict<br/>motion model + Jacobian"]
+    Z["Position fix<br/>x, y"] --> C["Correct<br/>Kalman gain"]
+    P --> C --> E(["Estimate + covariance ellipse"])
+    U --> D(["Dead reckoning only"])
+```
+
+| Setting | Value in the script |
+|---|---|
+| Process noise Q | 0.1 m, 0.1 m, 1°, 1 m/s |
+| Measurement noise R | 1 m, 40° |
+| Time step | 0.1 s |
+
+Change `Q` and `R` and rerun to see the estimate swing between trusting the motion and trusting the fixes.
+
+### Run it
+
+```bash
+pip install numpy matplotlib
+python EKF.py
+```
+
+### Related
+
+[Kalman Filter for Sensor Fusion](https://github.com/sharathsrini/Kalman-Filter-for-Sensor-Fusion) explains the linear filter step by step; [Particle Filter](https://github.com/sharathsrini/Particle-Filter) and [Extended Kalman Filter](https://github.com/sharathsrini/Extended-Kalman-Filter-for-Sensor-Fusion) are the C++ versions.
+
+---
+
+<sub>By <a href="https://github.com/sharathsrini">Sharath Srinivasan</a> · more work at <a href="https://sharathsrini.github.io">sharathsrini.github.io</a></sub>
