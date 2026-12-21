@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/banner.svg" width="100%" alt="All About Filters: A small playground of filters for robot localisation"></p>
 
+<p align="center"><a href="https://github.com/sharathsrini/All-About-Filters/actions/workflows/run.yml"><img src="https://github.com/sharathsrini/All-About-Filters/actions/workflows/run.yml/badge.svg" alt="Run the EKF"></a></p>
+
 A place to try localisation filters side by side in plain Python, with a simulated robot so you can see the effect of each choice.
 
 ### What is here
@@ -22,11 +24,20 @@ flowchart LR
 
 Change `Q` and `R` and rerun to see the estimate swing between trusting the motion and trusting the fixes.
 
+### Latest run
+
+<table>
+<tr><td width="80%" align="center"><img src="results/ekf_localisation.png" width="100%" alt="EKF estimate against the true path, noisy GPS and dead reckoning"><br><sub>EKF estimate (red) against the true path (blue), noisy GPS (green) and dead reckoning (grey)</sub></td></tr>
+</table>
+
+Every push runs [`EKF.py`](EKF.py) headless with a fixed random seed through [`ci/run.py`](ci/run.py) in GitHub Actions. The run fails if the filter does not beat both raw GPS and dead reckoning. Latest numbers: [`results/summary.md`](results/summary.md).
+
 ### Run it
 
 ```bash
 pip install numpy matplotlib
-python EKF.py
+python EKF.py          # live animation
+python ci/run.py       # headless run, saves results/
 ```
 
 ### Related
